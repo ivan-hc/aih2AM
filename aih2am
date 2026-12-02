@@ -8,16 +8,15 @@ _lister() {
 		repo=$(echo "$body_content" | tr '>< ' '\n' | grep "https://github.com/" | sed "s#https://github.com/##g" | head -1)
 		if [ -n "$repo" ]; then
 			for script in ./AM/programs/x86_64/*; do
-				if grep -q "$repo" "$script"; then
-					exists=1
-				fi
+				grep -q "$repo" "$script" && exists=1 &
 			done
+			wait
 			[ -z "$exists" ] && echo "$repo" && echo "$repo" >> list
 		fi
 	fi
 }
 
-ARGS=$(seq 12748 12883)
+ARGS=$(seq 12884 12993)
 if [ ! -d ./AM/programs/x86_64 ]; then
 	git clone https://github.com/ivan-hc/AM.git || exit 1
 fi
