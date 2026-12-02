@@ -8,9 +8,10 @@ _lister() {
 		repo=$(echo "$body_content" | tr '>< ' '\n' | grep "https://github.com/" | sed "s#https://github.com/##g" | head -1)
 		if [ -n "$repo" ]; then
 			for script in ./AM/programs/x86_64/*; do
-				grep -q "$repo" "$script" && exists=1 &
+				if grep -q "$repo" "$script"; then
+					exists=1
+				fi
 			done
-			wait
 			[ -z "$exists" ] && echo "$repo" && echo "$repo" >> list
 		fi
 	fi
@@ -31,3 +32,4 @@ if [ -d ./AM/programs/x86_64 ]; then
 else
 	echo "Directory not found" && exit 1
 fi
+
