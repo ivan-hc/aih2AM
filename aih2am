@@ -17,7 +17,7 @@ _lister() {
 	fi
 }
 
-ARGS=$(seq 13816 14033)
+ARGS=$(seq 14034 14239)
 if [ ! -d ./AM/programs/x86_64 ]; then
 	git clone https://github.com/ivan-hc/AM.git || exit 1
 fi
